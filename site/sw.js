@@ -66,7 +66,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/contact/")) return;
 
   const appRoot = new URL(self.registration.scope);
   if (request.mode === "navigate" && (url.pathname === appRoot.pathname || url.pathname === `${appRoot.pathname}app`)) {

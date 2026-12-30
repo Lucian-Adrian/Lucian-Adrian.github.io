@@ -1,332 +1,334 @@
 (() => {
-  const PHONE_DIGITS = "393480942869";
-  const PHONE_DISPLAY = "+39 348 094 2869";
-  const ADDRESS_COPY = "Via Goffredo Mameli 10, 30175 Marghera (Venezia), Italy";
-  const CANONICAL_URL = "https://lucian-adrian.github.io/contact/Italy-liviana";
-  const STORAGE_KEY = "liviana-venice-lang";
+  const S = window.LIVIANA_SHARED;
+  const CFG = window.LIVIANA_CONFIG || {};
+  const GALLERY = Array.isArray(CFG.gallery) && CFG.gallery.length
+    ? CFG.gallery
+    : [
+        { src: "./img/living.jpg", key: "roomLiving" },
+        { src: "./img/bedroom.jpg", key: "roomBedroom" },
+        { src: "./img/kitchen.jpg", key: "roomKitchen" },
+        { src: "./img/floorplan-3d.jpg", key: "room3d" },
+      ];
 
-  const COPY = {
-    it: {
-      title: "Liviana Apartment Venice · Contatto diretto",
-      rating: "9,6+ / 10 · Valutazione ospiti",
-      hosts: "Ospitati da Liviana & Manuel",
-      place: "Marghera · 10 min da Venezia (Piazzale Roma)",
-      reviewTitle: "Lascia una recensione su Google",
-      reviewSub: "Il tuo feedback aiuta altri viaggiatori",
-      waTitle: "Prenota diretto su WhatsApp",
-      waSub: "Miglior tariffa diretta, senza commissioni",
-      waMessage:
-        "Ciao Liviana e Manuel, vorrei verificare la disponibilità e la tariffa diretta per Liviana Apartment Venice. Date: ... · Ospiti: ...",
-      callTitle: "Chiama",
-      callSub: PHONE_DISPLAY,
-      saveTitle: "Salva contatto",
-      saveSub: "Rubrica (.vcf)",
-      directionsLabel: "Come arrivare",
-      addressCity: "30175 Marghera (Venezia), Italia",
-      copyBtn: "Copia",
-      copyAddressAria: "Copia indirizzo",
-      mapsLabel: "Google Maps",
-      wazeLabel: "Waze",
-      highlightsLabel: "L'appartamento",
-      h1Title: "10 min da Venezia",
-      h1Sub: "Collegamento rapido per Piazzale Roma",
-      h2Title: "2 camere da letto",
-      h2Sub: "Appartamento moderno e spazioso a Marghera",
-      h3Title: "Parcheggio gratuito",
-      h3Sub: "Parcheggio pubblico proprio di fronte casa",
-      h4Title: "Comfort completo",
-      h4Sub: "Cucina attrezzata, aria condizionata e Wi-Fi gratuito",
-      wifiLabel: "Wi-Fi ospiti",
-      wifiSsidLabel: "Rete",
-      wifiPassLabel: "Password",
-      copyPassBtn: "Copia",
-      bookingRefLabel: "Vedi scheda struttura",
-      shareAria: "Condividi questa pagina",
-      footerNote: "Liviana Apartment Venice · Contatto diretto",
-      toastAddress: "Indirizzo copiato",
-      toastWifi: "Password Wi-Fi copiata",
-      toastLink: "Link copiato",
-    },
-    en: {
-      title: "Liviana Apartment Venice · Direct Contact",
-      rating: "9.6+ / 10 · Guest rating",
-      hosts: "Hosted by Liviana & Manuel",
-      place: "Marghera · 10 min to Venice (Piazzale Roma)",
-      reviewTitle: "Leave a 5-Star Google Review",
-      reviewSub: "Takes 30 seconds and helps future guests",
-      waTitle: "Book Direct on WhatsApp",
-      waSub: "Best direct rate, no portal fees",
-      waMessage:
-        "Hi Liviana & Manuel, I would like to check availability and direct rates for Liviana Apartment Venice. Dates: ... · Guests: ...",
-      callTitle: "Call Host",
-      callSub: PHONE_DISPLAY,
-      saveTitle: "Save Contact",
-      saveSub: "Phonebook (.vcf)",
-      directionsLabel: "Directions to the door",
-      addressCity: "30175 Marghera (Venezia), Italy",
-      copyBtn: "Copy",
-      copyAddressAria: "Copy address",
-      mapsLabel: "Google Maps",
-      wazeLabel: "Waze",
-      highlightsLabel: "The apartment",
-      h1Title: "10 min to Venice",
-      h1Sub: "Quick connection to Piazzale Roma",
-      h2Title: "2-bedroom apartment",
-      h2Sub: "Spacious, modern stay in Marghera",
-      h3Title: "Free parking",
-      h3Sub: "Public parking right across the street",
-      h4Title: "Full comfort",
-      h4Sub: "Full kitchen, A/C, and free Wi-Fi",
-      wifiLabel: "Guest Wi-Fi",
-      wifiSsidLabel: "Network",
-      wifiPassLabel: "Password",
-      copyPassBtn: "Copy",
-      bookingRefLabel: "View listing reference",
-      shareAria: "Share this page",
-      footerNote: "Liviana Apartment Venice · Direct contact",
-      toastAddress: "Address copied",
-      toastWifi: "Wi-Fi password copied",
-      toastLink: "Link copied",
-    },
-    ro: {
-      title: "Liviana Apartment Venice · Contact direct",
-      rating: "9,6+ / 10 · Evaluare oaspeți",
-      hosts: "Gazde: Liviana & Manuel",
-      place: "Marghera · 10 min până la Veneția (Piazzale Roma)",
-      reviewTitle: "Lasă o recenzie pe Google",
-      reviewSub: "Durează 30 de secunde și ajută alți călători",
-      waTitle: "Rezervă direct pe WhatsApp",
-      waSub: "Cel mai bun tarif direct, fără comisioane",
-      waMessage:
-        "Bună Liviana și Manuel, aș dori să verific disponibilitatea și tariful direct pentru Liviana Apartment Venice. Perioada: ... · Oaspeți: ...",
-      callTitle: "Sună gazda",
-      callSub: PHONE_DISPLAY,
-      saveTitle: "Salvează contact",
-      saveSub: "Agendă (.vcf)",
-      directionsLabel: "Direcții până la ușă",
-      addressCity: "30175 Marghera (Venezia), Italia",
-      copyBtn: "Copiază",
-      copyAddressAria: "Copiază adresa",
-      mapsLabel: "Google Maps",
-      wazeLabel: "Waze",
-      highlightsLabel: "Apartamentul",
-      h1Title: "10 min de Veneția",
-      h1Sub: "Acces rapid spre Piazzale Roma",
-      h2Title: "2 dormitoare",
-      h2Sub: "Apartament modern și spațios în Marghera",
-      h3Title: "Parcare gratuită",
-      h3Sub: "Parcare publică chiar vis-a-vis",
-      h4Title: "Confort complet",
-      h4Sub: "Bucătărie completă, aer condiționat și Wi-Fi gratuit",
-      wifiLabel: "Wi-Fi oaspeți",
-      wifiSsidLabel: "Rețea",
-      wifiPassLabel: "Parolă",
-      copyPassBtn: "Copiază",
-      bookingRefLabel: "Vezi pagina de referință",
-      shareAria: "Distribuie această pagină",
-      footerNote: "Liviana Apartment Venice · Contact direct",
-      toastAddress: "Adresă copiată",
-      toastWifi: "Parolă Wi-Fi copiată",
-      toastLink: "Link copiat",
-    },
-  };
+  let lang = S.detectLang();
+  let currentTheme = detectTheme();
+  let modalIndex = 0;
 
-  function detectLanguage() {
+  function detectTheme() {
     const params = new URLSearchParams(window.location.search);
-    const paramLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
-    if (COPY[paramLang]) return paramLang;
-
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved && COPY[saved]) return saved;
-    } catch {
-      // Ignore storage access restrictions
-    }
-
-    const candidates =
-      Array.isArray(navigator.languages) && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || "en"];
-
-    for (const entry of candidates) {
-      const code = String(entry).toLowerCase().slice(0, 2);
-      if (code === "it") return "it";
-      if (code === "ro") return "ro";
-      if (code === "en") return "en";
-    }
-    return "en";
+    const v = (params.get("v") || "").toLowerCase();
+    if (v === "1" || v === "v1") return "v1";
+    if (v === "2" || v === "v2") return "v2";
+    if (v === "3" || v === "v3") return "v3";
+    return CFG.defaultOption || "v1";
   }
 
-  let currentLang = detectLanguage();
-  let toastTimer = null;
+  function setTheme(theme, pushUrl) {
+    currentTheme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
 
-  function showToast(message) {
-    const toast = document.getElementById("toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add("is-visible");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, 2200);
-  }
+    document.querySelectorAll("[data-hero-variant]").forEach((el) => {
+      el.hidden = el.getAttribute("data-hero-variant") !== theme;
+    });
 
-  async function copyText(text, successMsg) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        showToast(successMsg);
-        return;
-      }
-    } catch {
-      // Fallback below
-    }
-    const helper = document.createElement("textarea");
-    helper.value = text;
-    helper.setAttribute("readonly", "");
-    helper.style.position = "fixed";
-    helper.style.opacity = "0";
-    document.body.appendChild(helper);
-    helper.select();
-    try {
-      document.execCommand("copy");
-      showToast(successMsg);
-    } finally {
-      document.body.removeChild(helper);
+    const nfcWrap = document.getElementById("nfc-key-wrap");
+    if (nfcWrap) nfcWrap.hidden = theme !== "v2";
+
+    const roomStripSection = document.getElementById("v2-rooms-section");
+    if (roomStripSection) roomStripSection.hidden = theme !== "v2";
+
+    document.querySelectorAll(".switcher button[data-opt]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-opt") === theme ? "true" : "false");
+    });
+
+    if (pushUrl && window.history && window.history.replaceState) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", theme.replace("v", ""));
+      window.history.replaceState({}, "", url.toString());
     }
   }
 
-  function applyLanguage(lang, persist) {
-    const dict = COPY[lang] || COPY.en;
-    currentLang = COPY[lang] ? lang : "en";
+  function updateWhatsAppLinks() {
+    const ci = document.getElementById("check-in")?.value || "";
+    const co = document.getElementById("check-out")?.value || "";
+    const g = document.getElementById("guests-select")?.value || "2";
+    const href = S.whatsappUrl(lang, ci, co, g);
+    document.querySelectorAll("[data-wa-link]").forEach((a) => {
+      a.href = href;
+    });
+  }
 
-    document.documentElement.lang = currentLang;
+  function applyLanguage(nextLang, persist) {
+    lang = S.COPY[nextLang] ? nextLang : "en";
+    const dict = S.COPY[lang];
+    document.documentElement.lang = lang;
     document.title = dict.title;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (key && dict[key]) el.textContent = dict[key];
+      const k = el.getAttribute("data-i18n");
+      if (k && dict[k]) el.textContent = dict[k];
     });
 
-    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-      const key = el.getAttribute("data-i18n-aria");
-      if (key && dict[key]) el.setAttribute("aria-label", dict[key]);
+    document.querySelectorAll(".lang-pill button[data-lang]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
     });
 
-    const waLink = document.getElementById("whatsapp-cta");
-    if (waLink) {
-      waLink.href = `https://wa.me/${PHONE_DIGITS}?text=${encodeURIComponent(dict.waMessage)}`;
-    }
-
-    document.querySelectorAll(".lang-toggle button[data-lang]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === currentLang ? "true" : "false");
+    const bookingRevUrl = S.localizedBookingReviews(lang);
+    document.querySelectorAll("[data-booking-reviews]").forEach((a) => {
+      if (bookingRevUrl) a.href = bookingRevUrl;
     });
+
+    updateWhatsAppLinks();
+    updateIsoInspector(activeHotspot);
 
     if (persist) {
       try {
-        window.localStorage.setItem(STORAGE_KEY, currentLang);
-      } catch {
-        // Ignore storage errors
-      }
+        window.localStorage.setItem(S.STORAGE_LANG, lang);
+      } catch {}
     }
   }
 
-  function applyConfig() {
-    const cfg = window.LIVIANA_CONFIG || {};
+  /* Option 1 Gallery Carousel */
+  function initGallery() {
+    const track = document.getElementById("gallery-track");
+    const dotsWrap = document.getElementById("gallery-dots");
+    const counter = document.getElementById("gallery-counter");
+    if (!track || !dotsWrap || !counter) return;
 
-    const reviewUrl = String(cfg.googleReviewUrl || "").trim();
-    const reviewEl = document.getElementById("google-review-cta");
-    if (reviewEl && reviewUrl) {
-      reviewEl.href = reviewUrl;
-      reviewEl.hidden = false;
+    track.innerHTML = "";
+    dotsWrap.innerHTML = "";
+
+    GALLERY.forEach((item, idx) => {
+      const slide = document.createElement("div");
+      slide.className = "gallery-slide";
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = "Liviana Apartment Venice";
+      img.loading = idx === 0 ? "eager" : "lazy";
+      slide.appendChild(img);
+      track.appendChild(slide);
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Photo ${idx + 1}`);
+      if (idx === 0) dot.classList.add("is-active");
+      dot.addEventListener("click", () => {
+        track.scrollTo({ left: idx * track.clientWidth, behavior: "smooth" });
+      });
+      dotsWrap.appendChild(dot);
+    });
+
+    counter.textContent = `1 / ${GALLERY.length}`;
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        const idx = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+        const safeIdx = Math.max(0, Math.min(GALLERY.length - 1, idx));
+        counter.textContent = `${safeIdx + 1} / ${GALLERY.length}`;
+        dotsWrap.querySelectorAll("button").forEach((d, i) => {
+          d.classList.toggle("is-active", i === safeIdx);
+        });
+      },
+      { passive: true }
+    );
+  }
+
+  /* Option 3 Interactive 3D Isometric Hotspots */
+  let activeHotspot = "living";
+  const HOTSPOT_DATA = {
+    living: { img: "./img/living.jpg", titleKey: "roomLiving", descKey: "roomLivingDesc" },
+    bed: { img: "./img/bedroom.jpg", titleKey: "roomBedroom", descKey: "roomBedroomDesc" },
+    kitchen: { img: "./img/kitchen.jpg", titleKey: "roomKitchen", descKey: "roomKitchenDesc" },
+  };
+
+  function updateIsoInspector(key) {
+    activeHotspot = HOTSPOT_DATA[key] ? key : "living";
+    const info = HOTSPOT_DATA[activeHotspot];
+    const dict = S.COPY[lang] || S.COPY.en;
+    const img = document.getElementById("iso-preview-img");
+    const title = document.getElementById("iso-preview-title");
+    const desc = document.getElementById("iso-preview-desc");
+    if (img) img.src = info.img;
+    if (title) title.textContent = dict[info.titleKey];
+    if (desc) desc.textContent = dict[info.descKey];
+
+    document.querySelectorAll(".hotspot[data-hs]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-hs") === activeHotspot);
+    });
+  }
+
+  /* 360° / 3D Interactive Modal */
+  function openModal(startIdx) {
+    const modal = document.getElementById("tour-modal");
+    if (!modal) return;
+    modalIndex = typeof startIdx === "number" ? startIdx : 0;
+    renderModalFrame();
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    const modal = document.getElementById("tour-modal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function renderModalFrame() {
+    const item = GALLERY[modalIndex] || GALLERY[0];
+    const dict = S.COPY[lang] || S.COPY.en;
+    const img = document.getElementById("modal-img");
+    const label = document.getElementById("modal-room-label");
+    if (img) {
+      img.src = item.src;
+      img.style.transform = "translateX(0px) scale(1.06)";
     }
+    if (label) label.textContent = `360° · ${dict[item.key] || ""}`;
+    document.querySelectorAll(".modal-thumb").forEach((b, i) => {
+      b.classList.toggle("is-active", i === modalIndex);
+    });
+  }
 
-    const cinCode = String(cfg.cinCode || "").trim();
-    const cinEl = document.getElementById("cin-badge");
-    if (cinEl && cinCode) {
-      cinEl.textContent = `CIN ${cinCode}`;
+  function initModal() {
+    const thumbs = document.getElementById("modal-thumbs");
+    const stage = document.getElementById("modal-stage");
+    const img = document.getElementById("modal-img");
+    if (!thumbs || !stage || !img) return;
+
+    thumbs.innerHTML = "";
+    GALLERY.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "modal-thumb" + (idx === 0 ? " is-active" : "");
+      btn.innerHTML = `<img src="${item.src}" alt="" /><span data-i18n="${item.key}"></span>`;
+      btn.addEventListener("click", () => {
+        modalIndex = idx;
+        renderModalFrame();
+      });
+      thumbs.appendChild(btn);
+    });
+
+    // Smooth drag-to-pan 360 feel
+    let dragging = false;
+    let startX = 0;
+    let offsetX = 0;
+
+    stage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      startX = e.clientX - offsetX;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      offsetX = Math.max(-55, Math.min(55, e.clientX - startX));
+      img.style.transform = `translateX(${offsetX}px) scale(1.08)`;
+    });
+    stage.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    document.getElementById("modal-close")?.addEventListener("click", closeModal);
+    document.querySelectorAll("[data-open-tour]").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(Number(btn.getAttribute("data-open-tour") || 0)));
+    });
+  }
+
+  /* Interactive 5-Star Google Review Showcase */
+  function initGoogleStars() {
+    const reviewUrl = String(CFG.googleReviewUrl || "").trim();
+    const card = document.getElementById("google-review-card");
+    const directBtn = document.getElementById("google-review-direct");
+    if (!reviewUrl) {
+      if (card) card.hidden = true;
+      return;
+    }
+    if (directBtn) directBtn.href = reviewUrl;
+
+    const stars = Array.from(document.querySelectorAll(".star-btn[data-star]"));
+    stars.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = Number(btn.getAttribute("data-star"));
+        stars.forEach((s) => s.classList.toggle("is-lit", Number(s.getAttribute("data-star")) <= val));
+        S.showToast((S.COPY[lang] || S.COPY.en).toastStars);
+        window.setTimeout(() => {
+          window.open(reviewUrl, "_blank", "noopener,noreferrer");
+        }, 320);
+      });
+    });
+  }
+
+  function applyConfigExtras() {
+    const switcher = document.getElementById("switcher-wrap");
+    if (switcher) switcher.hidden = CFG.showOptionSwitcher === false;
+
+    const cin = String(CFG.cinCode || "").trim();
+    const cinEl = document.getElementById("cin-pill");
+    if (cinEl && cin) {
+      cinEl.textContent = `CIN ${cin}`;
       cinEl.hidden = false;
     }
 
-    const wifiSsid = String(cfg.wifiSsid || "").trim();
-    const wifiPass = String(cfg.wifiPass || "").trim();
-    const wifiSection = document.getElementById("wifi-section");
-    if (wifiSection && wifiSsid) {
-      const ssidEl = document.getElementById("wifi-ssid-val");
-      const passRow = document.getElementById("wifi-pass-row");
-      const passDivider = document.getElementById("wifi-pass-divider");
-      const passEl = document.getElementById("wifi-pass-val");
-      if (ssidEl) ssidEl.textContent = wifiSsid;
-      if (wifiPass && passEl && passRow && passDivider) {
-        passEl.textContent = wifiPass;
-        passRow.hidden = false;
-        passDivider.hidden = false;
+    const ssid = String(CFG.wifiSsid || "").trim();
+    const pass = String(CFG.wifiPass || "").trim();
+    const wifiSec = document.getElementById("wifi-section");
+    if (wifiSec && ssid) {
+      document.getElementById("wifi-ssid-val").textContent = ssid;
+      if (pass) {
+        document.getElementById("wifi-pass-val").textContent = pass;
+        document.getElementById("wifi-pass-box").hidden = false;
       }
-      wifiSection.hidden = false;
+      wifiSec.hidden = false;
     }
 
-    const bookingUrl = String(cfg.bookingUrl || "").trim();
-    const bookingSection = document.getElementById("booking-ref-section");
-    const bookingLink = document.getElementById("booking-ref-link");
-    if (bookingSection && bookingLink && bookingUrl) {
-      bookingLink.href = bookingUrl;
-      bookingSection.hidden = false;
-    }
-
-    const heroPhotoUrl = String(cfg.heroPhotoUrl || "").trim();
-    const hero = document.getElementById("hero");
-    const heroImg = document.getElementById("hero-photo");
-    if (hero && heroImg && heroPhotoUrl) {
-      heroImg.src = heroPhotoUrl;
-      heroImg.hidden = false;
-      hero.classList.add("has-photo");
-    }
+    const bookingRevUrl = S.localizedBookingReviews(lang);
+    const bookingCard = document.getElementById("booking-review-card");
+    if (bookingCard && !bookingRevUrl) bookingCard.hidden = true;
   }
 
-  function bindEvents() {
-    document.querySelectorAll(".lang-toggle button[data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyLanguage(btn.getAttribute("data-lang"), true);
-      });
+  function bindGlobalEvents() {
+    document.querySelectorAll(".switcher button[data-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => setTheme(btn.getAttribute("data-opt"), true));
     });
 
-    const copyAddrBtn = document.getElementById("copy-address-btn");
-    if (copyAddrBtn) {
-      copyAddrBtn.addEventListener("click", () => {
-        copyText(ADDRESS_COPY, (COPY[currentLang] || COPY.en).toastAddress);
-      });
-    }
+    document.querySelectorAll(".lang-pill button[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang"), true));
+    });
 
-    const copyWifiBtn = document.getElementById("copy-wifi-btn");
-    if (copyWifiBtn) {
-      copyWifiBtn.addEventListener("click", () => {
-        const pass = String((window.LIVIANA_CONFIG || {}).wifiPass || "").trim();
-        if (pass) copyText(pass, (COPY[currentLang] || COPY.en).toastWifi);
-      });
-    }
+    document.querySelectorAll("[data-share]").forEach((btn) => {
+      btn.addEventListener("click", () => S.sharePage(lang));
+    });
 
-    const shareBtn = document.getElementById("share-btn");
-    if (shareBtn) {
-      shareBtn.addEventListener("click", async () => {
-        const dict = COPY[currentLang] || COPY.en;
-        if (navigator.share) {
-          try {
-            await navigator.share({
-              title: "Liviana Apartment Venice",
-              text: `${dict.hosts} · ${dict.place}`,
-              url: CANONICAL_URL,
-            });
-            return;
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
-          }
-        }
-        copyText(CANONICAL_URL, dict.toastLink);
-      });
-    }
+    document.getElementById("copy-address-btn")?.addEventListener("click", () => {
+      S.copyText(S.ADDRESS_COPY, (S.COPY[lang] || S.COPY.en).toastAddress);
+    });
+
+    document.getElementById("copy-wifi-btn")?.addEventListener("click", () => {
+      const pass = String(CFG.wifiPass || "").trim();
+      if (pass) S.copyText(pass, (S.COPY[lang] || S.COPY.en).toastWifi);
+    });
+
+    document.querySelectorAll(".hotspot[data-hs]").forEach((btn) => {
+      btn.addEventListener("click", () => updateIsoInspector(btn.getAttribute("data-hs")));
+    });
+
+    ["check-in", "check-out", "guests-select"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", updateWhatsAppLinks);
+    });
+
+    // Default sensible min date for check-in/out
+    const today = new Date().toISOString().split("T")[0];
+    const ci = document.getElementById("check-in");
+    const co = document.getElementById("check-out");
+    if (ci) ci.min = today;
+    if (co) co.min = today;
   }
 
-  applyConfig();
-  applyLanguage(currentLang, false);
-  bindEvents();
+  initGallery();
+  initModal();
+  initGoogleStars();
+  applyConfigExtras();
+  bindGlobalEvents();
+  setTheme(currentTheme, false);
+  applyLanguage(lang, false);
 })();
